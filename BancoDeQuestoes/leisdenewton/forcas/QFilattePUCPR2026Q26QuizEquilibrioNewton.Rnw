@@ -1,7 +1,7 @@
 <<echo=FALSE, results=hide>>=
 fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
 num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
-p <- sample(1:4)
+p <- sample(1:4,1)
 fr <- c("Peso e normal sobre um mesmo corpo não constituem um par de ação e reação.","Um ponto material em MCU possui força resultante não nula.","Um ponto material em equilíbrio pode estar em repouso ou em movimento retilíneo uniforme.","Para um corpo extenso em equilíbrio estático, a resultante de forças e o torque resultante são nulos.")
 fa <- c("Peso e normal sobre um mesmo corpo sempre constituem um par de ação e reação.","Um ponto material em MCU tem aceleração nula.","Um ponto material em equilíbrio necessariamente está em repouso.","Para um corpo extenso em equilíbrio estático, basta a resultante de forças ser nula.")
 alternativas <- c(fr[p],fa)
