@@ -1,0 +1,34 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,3),trim=TRUE,scientific=FALSE),fixed=TRUE)
+v1 <- sample(c(60,70,80),1)
+dv <- sample(c(15,20,25),1)
+v2 <- v1+dv
+t <- sample(c(1,1.5,2,2.5),1)
+s2 <- sample(c(80,100,120),1)
+s1 <- s2+dv*t
+values <- c(t,t/2,2*t,t+1,t/4)
+if(length(unique(values))<5) values[4] <- 3*t
+alternativas <- paste0("$",fmt(values),"\\,\\mathrm{h}$")
+stopifnot(length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Dois caminhões seguem no sentido de marcos quilométricos crescentes de uma rodovia retilínea. O primeiro passa pelo km $\Sexpr{fmt(s1)}$ com velocidade constante de $\Sexpr{v1}\,\mathrm{km/h}$. Nesse mesmo instante, o segundo passa pelo km $\Sexpr{s2}$ com velocidade constante de $\Sexpr{v2}\,\mathrm{km/h}$.
+
+Após quanto tempo o segundo alcançará o primeiro?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+A separação inicial é $\Sexpr{fmt(s1-s2)}\,\mathrm{km}$ e a rapidez relativa é $\Sexpr{dv}\,\mathrm{km/h}$. Portanto, $t=(s_1-s_2)/(v_2-v_1)=\Sexpr{fmt(t)}\,\mathrm{h}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: UNIFIMES 2026 Mineiros Q36; variante adaptada com redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/unifimes-2026-mineiros-1o-semestre-fisica-questao-36
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteUnifimes2026Q36QuizCaminhoes}
+%% \exsection{Mecanica; Cinematica; MU; Velocidade relativa}
