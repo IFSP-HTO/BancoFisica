@@ -1,0 +1,29 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,3),trim=TRUE,scientific=FALSE),fixed=TRUE)
+num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
+m <- sample(c(60000,80000,100000),1)
+a <- sample(c(2,2.5,3,3.5),1)
+F <- m*a/2
+values <- c(a,a/2,2*a,a/3,3*a)
+alternativas <- num(values,"m/s^2")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Em uma simulação de decolagem de um avião bimotor, a aeronave tem massa de $\Sexpr{m}\,\mathrm{kg}$, e cada motor pode exercer uma força horizontal de até $\Sexpr{F}\,\mathrm{N}$. Desprezando as forças resistivas, qual é a aceleração máxima do avião nessa condição de massa?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+Os dois motores exercem forças no mesmo sentido. Portanto $F_R=2F$ e $a=2F/m=\Sexpr{fmt(a)}\,\mathrm{m/s^2}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: UEA 2025 Q63; adaptacao parametrizada de prova real; transcricao original conferida.
+%% URL: https://provas.professorfilatte.com.br/uea-2025-fisica-questao-63
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteUEA2025Q63QuizDoisMotores}
+%% \exsection{Mecanica; Leis de Newton; Segunda lei}
