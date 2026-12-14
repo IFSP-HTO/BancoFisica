@@ -1,0 +1,29 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,3),trim=TRUE,scientific=FALSE),fixed=TRUE)
+a <- sample(c(2,4,5,6),1)
+k <- (10+a)/(10-a)
+values <- c(k,1/k,10/a,(10+a)/10,k+1)
+if(length(unique(round(values,3)))<5) values[3] <- 2*k+1
+alternativas <- paste0("$",fmt(values),"$")
+stopifnot(length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Duas massas $m_A$ e $m_B$ estão suspensas nas extremidades de um fio ideal que passa por uma polia fixa ideal. A massa $m_B$ desce com aceleração de módulo $\Sexpr{a}\,\mathrm{m/s^2}$.
+
+Se $g=10\,\mathrm{m/s^2}$, qual é a razão $m_B/m_A$?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+As equações são $T-m_Ag=m_Aa$ e $m_Bg-T=m_Ba$. Igualando as expressões da tração, $m_A(g+a)=m_B(g-a)$. Assim, $m_B/m_A=(g+a)/(g-a)=\Sexpr{fmt(k)}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: elaboracao propria para recuperacao final 2026; item complementar, nao transcricao de vestibular.
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QRecFinal2026QuizAtwoodMassaRazao}
+%% \exsection{Mecanica; Leis de Newton; Polias; Segunda lei; Sistema de corpos}
