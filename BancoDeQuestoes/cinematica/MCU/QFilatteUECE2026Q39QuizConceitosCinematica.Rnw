@@ -1,0 +1,33 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,3),trim=TRUE,scientific=FALSE),fixed=TRUE)
+num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
+alternativas <- c("Somente III.","I e II.","II e III.","Somente I.","I e III.")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Considere as afirmações sobre os conceitos fundamentais da cinemática.
+
+I. Se a aceleração escalar de um móvel em movimento retilíneo é positiva e constante, seu movimento é necessariamente progressivo em todo instante.
+
+II. No movimento circular uniforme, o vetor velocidade permanece constante.
+
+III. A velocidade escalar média entre dois instantes é a razão entre a variação da coordenada de posição na trajetória e o intervalo de tempo.
+
+Quais afirmações são verdadeiras?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+I é falsa: uma velocidade inicial negativa pode aumentar sem se tornar imediatamente positiva. II é falsa: o módulo permanece constante, mas a direção varia. III é verdadeira pela definição de velocidade escalar média.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: UECE 2026.2 Q39; adaptacao parametrizada de prova real; transcricao original conferida.
+%% URL: https://provas.professorfilatte.com.br/uece-2026-2-fisica-questao-39
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteUECE2026Q39QuizConceitosCinematica}
+%% \exsection{Mecanica; Cinematica; MCU; MUV; Conceitual}

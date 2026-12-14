@@ -1,0 +1,30 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,3),trim=TRUE,scientific=FALSE),fixed=TRUE)
+num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
+h0 <- sample(8:14,1)
+dh <- sample(1:3,1)
+dm <- sample(c(12,24,36,48),1)
+v <- sample(c(600,750,900),1)
+d <- v*(dh+dm/60)
+alternativas <- num(c(d,v*dh,v*(dh+dm/100),2*d,d/2),"km")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Em uma viagem aérea hipotética, um avião de passageiros decola às \Sexpr{h0}h00 e pousa às \Sexpr{h0+dh}h\Sexpr{dm}, no mesmo fuso horário. A velocidade escalar média no percurso é $\Sexpr{v}\,\mathrm{km/h}$. Qual é a distância percorrida?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+O intervalo de voo é $\Sexpr{dh}$ h e $\Sexpr{dm}$ min, ou $\Sexpr{fmt(dh+dm/60)}$ h. A distância é $v_m\Delta t=\Sexpr{d}\,\mathrm{km}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: EEAR 2026 CFS 2 Q56; adaptacao parametrizada de prova real; transcricao original conferida.
+%% URL: https://provas.professorfilatte.com.br/eear-2026-cfs-2-fisica-questao-56
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteEEAR2026CFS2Q56QuizVooDuracao}
+%% \exsection{Mecanica; Cinematica; MU; Unidades}

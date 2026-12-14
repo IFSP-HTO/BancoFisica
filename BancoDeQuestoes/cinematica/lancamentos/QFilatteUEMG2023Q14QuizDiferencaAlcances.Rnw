@@ -1,0 +1,29 @@
+<<echo=FALSE, results=hide>>=
+v <- sample(c(10,20,30,40),1)
+R45 <- v^2/10
+R30 <- .86*R45
+fmt <- function(x) format(x,trim=TRUE,decimal.mark=",",scientific=FALSE)
+alternativas <- c(paste0("A equipe vermelha supera ",fmt(R45*.75)," m."),paste0("A equipe verde alcança exatamente ",fmt(R45*.5)," m."),paste0("A equipe azul não chega a ",fmt(R45*.7)," m."),"A equipe verde supera as outras duas.","Os três foguetes atingem o mesmo alcance.")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Um professor promove uma competição de foguetes. Na final, as equipes azul, vermelha e verde lançam seus foguetes do solo com rapidez de $\Sexpr{v}\,\mathrm{m/s}$. Azul e vermelha escolhem $45^\circ$ e verde escolhe $30^\circ$. Os foguetes retornam ao nível inicial; despreze o ar. Use $g=10\,\mathrm{m/s^2}$, $\sin60^\circ=0{,}86$ e $\sin90^\circ=1$.
+
+Qual afirmação é correta?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+O alcance vale $v_0^2\sin(2\theta)/g$. Azul e vermelha atingem $\Sexpr{R45}\,\mathrm{m}$; verde atinge $\Sexpr{fmt(R30)}\,\mathrm{m}$. Portanto, somente a afirmação sobre a equipe vermelha é verdadeira.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: UEMG 2023 Q14; adaptacao fiel ao tipo de resposta original; fonte reaberta e conferida.
+%% URL: https://provas.professorfilatte.com.br/uemg-2023-fisica-questao-14
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteUEMG2023Q14QuizDiferencaAlcances}
+%% \exsection{Mecanica; Lancamento obliquo; Alcance}

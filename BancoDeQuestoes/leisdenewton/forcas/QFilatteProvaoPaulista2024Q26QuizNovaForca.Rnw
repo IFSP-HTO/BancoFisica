@@ -1,0 +1,30 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,3),trim=TRUE,scientific=FALSE),fixed=TRUE)
+num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
+m <- sample(c(4,6,8,10),1)
+a1 <- sample(c(2,3,4,5),1)
+a2 <- a1+sample(c(2,3,4),1)
+F1 <- m*a1
+F2 <- m*a2
+alternativas <- num(c(F2,F1,F1+(a2-a1),2*F2,F2/4),"N")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Um corpo desliza sobre uma superfície horizontal sem atrito. Sob a ação de uma força horizontal de $\Sexpr{F1}\,\mathrm{N}$, sua aceleração é de $\Sexpr{a1}\,\mathrm{m/s^2}$. Qual deve ser o novo módulo da força horizontal para que a aceleração passe a $\Sexpr{a2}\,\mathrm{m/s^2}$?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+A massa é constante e vale $m=F_1/a_1=\Sexpr{m}\,\mathrm{kg}$. Pela segunda lei, $F_2=ma_2=\Sexpr{F2}\,\mathrm{N}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: Provao Paulista 2024 3a serie 2a aplicacao Q26; adaptacao parametrizada de prova real; transcricao original conferida.
+%% URL: https://provas.professorfilatte.com.br/provao-paulista-2024-3a-serie-2a-aplicacao-fisica-questao-26
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteProvaoPaulista2024Q26QuizNovaForca}
+%% \exsection{Mecanica; Leis de Newton; Segunda lei}

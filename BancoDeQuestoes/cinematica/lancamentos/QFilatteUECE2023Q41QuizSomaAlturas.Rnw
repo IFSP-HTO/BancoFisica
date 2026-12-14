@@ -1,0 +1,25 @@
+<<echo=FALSE, results=hide>>=
+alternativas <- c("A soma das alturas máximas independe dos ângulos escolhidos.","Os alcances horizontais são necessariamente diferentes.","Os tempos de voo são sempre iguais.","O foguete lançado com maior ângulo possui maior energia cinética no ápice.","As alturas máximas são necessariamente iguais.")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Na Mostra Brasileira de Foguetes (MOBFOG), duas equipes escolhem lançar foguetes de mesma massa e mesma rapidez inicial, do mesmo nível do solo, sob ângulos complementares com a horizontal. Os ângulos são distintos. Despreze a resistência do ar.
+
+Qual afirmação é correta?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+Para ângulos $\theta$ e $90^\circ-\theta$, os alcances são iguais. As alturas são $v_0^2\sin^2\theta/(2g)$ e $v_0^2\cos^2\theta/(2g)$, cuja soma é $v_0^2/(2g)$. O maior ângulo dá maior tempo de voo, mas menor rapidez horizontal e menor energia cinética no ápice.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: UECE 2023.1 Q41; adaptacao fiel ao tipo de resposta original; fonte reaberta e conferida.
+%% URL: https://provas.professorfilatte.com.br/uece-2023-1-fisica-questao-41
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteUECE2023Q41QuizSomaAlturas}
+%% \exsection{Mecanica; Lancamento obliquo; Angulos complementares}

@@ -1,0 +1,30 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,3),trim=TRUE,scientific=FALSE),fixed=TRUE)
+num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
+tprev <- sample(c(3,4,5),1)
+treal <- tprev+1
+vreal <- sample(c(50,60,70,80),1)
+d <- vreal*treal
+v <- d/tprev
+alternativas <- num(c(v,vreal,v*.9,v*1.1,v*1.2),"km/h")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Antes de iniciar uma viagem rodoviária, uma pessoa verifica no aplicativo de navegação uma previsão de $\Sexpr{tprev}$ horas. Seguindo o percurso indicado, encontra congestionamento e termina a viagem em $\Sexpr{treal}$ horas, com velocidade escalar média de $\Sexpr{vreal}\,\mathrm{km/h}$. Qual era a velocidade média estimada pelo aplicativo?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+O percurso não mudou: $d=v_{\rm real}t_{\rm real}=\Sexpr{d}\,\mathrm{km}$. A estimativa era $d/t_{\rm prev}=\Sexpr{fmt(v)}\,\mathrm{km/h}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: FAMEMA 2027 Q36; adaptacao parametrizada de prova real; transcricao original conferida.
+%% URL: https://provas.professorfilatte.com.br/famema-2027-fisica-questao-36
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteFamema2027Q36QuizPrevisaoViagem}
+%% \exsection{Mecanica; Cinematica; Velocidade media}

@@ -1,0 +1,38 @@
+<<echo=FALSE, results=hide>>=
+alternativas <- c(
+"não formam; não está/não apresenta; força e momento resultantes nulos; repouso ou MRU.",
+"formam; está/apresenta; apenas força resultante nula; repouso.",
+"formam; está/não apresenta; força e momento resultantes nulos; repouso.",
+"formam; não está/apresenta; força resultante nula; repouso ou MRU.",
+"não formam; está/apresenta; apenas momento resultante nulo; repouso ou MRU.")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Complete, em ordem, as afirmações sobre as leis de Newton em referenciais inerciais.
+
+I. Peso e normal atuando sobre um mesmo corpo \ldots{} um par ação-reação.
+
+II. Um corpo em MCU \ldots{} em equilíbrio dinâmico e \ldots{} força resultante nula.
+
+III. Um corpo extenso em equilíbrio estático apresenta \ldots{}.
+
+IV. Um ponto material em equilíbrio está em \ldots{}.
+
+Qual sequência completa corretamente as quatro afirmações?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+Ação e reação atuam em corpos distintos. No MCU existe aceleração centrípeta e resultante não nula. O equilíbrio estático exige força e momento resultantes nulos; para um ponto material, o equilíbrio permite repouso ou MRU.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: PUC-PR 2026 Inverno Q26; adaptacao fiel ao tipo de resposta original; fonte reaberta e conferida.
+%% URL: https://provas.professorfilatte.com.br/puc-pr-2026-inverno-fisica-questao-26
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilattePUCPR2026Q26QuizEquilibrioNewton}
+%% \exsection{Mecanica; Leis de Newton; Equilibrio; MCU}

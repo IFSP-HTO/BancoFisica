@@ -1,0 +1,32 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,3),trim=TRUE,scientific=FALSE),fixed=TRUE)
+L <- sample(c(50,60,70,80),1)
+tau <- sample(c(1,2),1)
+minutos <- sample(c(20,30,40,50),1)
+n <- 60*minutos/tau
+d <- n*L/100000
+values <- c(d,2*d,d/2,10*d,d/10)
+alternativas <- paste0("$",fmt(values),"\\,\\mathrm{km}$")
+stopifnot(length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Durante uma caminhada, uma pessoa mantém passos de comprimento $\Sexpr{L}\,\mathrm{cm}$, realizando um passo a cada $\Sexpr{tau}\,\mathrm{s}$. O ritmo permanece constante durante $\Sexpr{minutos}\,\mathrm{min}$.
+
+Qual é a distância total percorrida, em quilômetros?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+O número de passos é $n=60\cdot\Sexpr{minutos}/\Sexpr{tau}=\Sexpr{n}$. Cada passo corresponde a $\Sexpr{fmt(L/100)}\,\mathrm{m}$. O produto fornece $\Sexpr{fmt(d)}\,\mathrm{km}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: EEAR 2026 CFS 1 Q53; variante adaptada com redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/eear-2026-cfs-1-fisica-questao-53
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteEEAR2026Q53QuizCaminhadaPassos}
+%% \exsection{Mecanica; Cinematica; MU; Unidades}

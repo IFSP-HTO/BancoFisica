@@ -1,0 +1,30 @@
+<<echo=FALSE, results=hide>>=
+alternativas <- c(
+"$\\sqrt{\\frac{g}{2H}[(H-h)^2+D^2]}$",
+"$\\sqrt{\\frac{g}{H}[(H-h)^2+D^2]}$",
+"$\\sqrt{\\frac{g}{2H}[(H-h)^2-D^2]}$",
+"$\\sqrt{\\frac{g}{H}[(H-h)^2-D^2]}$",
+"$\\sqrt{\\frac{2g}{H}[(H-h)^2+D^2]}$")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Uma esfera é solta do repouso de uma altura $H$. No mesmo instante, um canhão à altura $h$ e à distância horizontal $D$ da vertical de queda lança um projétil obliquamente. O encontro acontece no instante em que a esfera chega ao solo. Despreze a resistência do ar e considere a gravidade $g$ constante.
+
+Qual expressão fornece o módulo da velocidade inicial do projétil?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+A duração da queda é $t=\sqrt{2H/g}$. Como as acelerações dos corpos são iguais, a velocidade relativa é constante. As componentes da velocidade inicial são $D/t$ e $(H-h)/t$. Aplicando Pitágoras, obtém-se $v=\sqrt{g[(H-h)^2+D^2]/(2H)}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: ITA 2026 1a fase Q14; adaptacao fiel ao tipo de resposta original; fonte reaberta e conferida.
+%% URL: https://provas.professorfilatte.com.br/ita-2026-fisica-questao-14
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteITA2026Q14QuizInterceptacaoQueda}
+%% \exsection{Mecanica; Lancamento obliquo; Movimento relativo}

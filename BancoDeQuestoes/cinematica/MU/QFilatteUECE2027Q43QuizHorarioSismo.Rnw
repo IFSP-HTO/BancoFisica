@@ -1,0 +1,33 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,3),trim=TRUE,scientific=FALSE),fixed=TRUE)
+num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
+d <- sample(c(240,320,400,480,640,800),1)
+tp <- d/8
+ts <- d/5
+hora <- sample(8:15,1)
+t0 <- hora*3600+sample(c(600,900,1200,1500),1)
+clock <- function(x) sprintf("%02dh%02dmin%02ds",x%/%3600,(x%%3600)%/%60,x%%60)
+alternativas <- clock(c(t0,t0+tp,t0+ts,t0+tp-(ts-tp),t0-tp))
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Em um sistema de alerta de terremotos, uma estação registra a chegada da onda P às \Sexpr{clock(t0+tp)} e da onda S às \Sexpr{clock(t0+ts)}. Ambas partiram simultaneamente do mesmo ponto e percorreram a mesma distância, com velocidades médias de 8 km/s e 5 km/s, respectivamente.
+
+Em que horário ocorreu o terremoto?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+O intervalo entre as chegadas é $\Sexpr{ts-tp}\,\mathrm{s}$. Chamando a distância de $d$, temos $d/5-d/8=\Sexpr{ts-tp}$, de onde $d=\Sexpr{d}\,\mathrm{km}$. A onda P viajou durante $\Sexpr{tp}\,\mathrm{s}$. Subtraindo esse tempo do seu horário de chegada, obtemos \Sexpr{clock(t0)}.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: UECE 2027.1 Q43; adaptacao parametrizada de prova real; transcricao original conferida.
+%% URL: https://provas.professorfilatte.com.br/uece-2027-1-fisica-questao-43
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteUECE2027Q43QuizHorarioSismo}
+%% \exsection{Mecanica; Cinematica; MU; Velocidade relativa}

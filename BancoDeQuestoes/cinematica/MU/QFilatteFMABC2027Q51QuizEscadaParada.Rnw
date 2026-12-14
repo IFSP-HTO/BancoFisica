@@ -1,0 +1,30 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,3),trim=TRUE,scientific=FALSE),fixed=TRUE)
+num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
+ve <- sample(c(.5,.6,.75,.8),1)
+te <- sample(c(20,24,30,40),1)
+vp <- sample(c(1,1.2,1.5),1)
+L <- ve*te
+t <- L/vp
+alternativas <- num(c(t,t/2,2*t,t*1.2,t*.8),"s")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Uma escada rolante de um centro comercial transporta uma pessoa parada em relação aos degraus de um andar a outro em $\Sexpr{te}\,\mathrm{s}$, à rapidez de $\Sexpr{fmt(ve)}\,\mathrm{m/s}$. Em outra ocasião, a escada está desligada e uma pessoa sobe por ela caminhando a $\Sexpr{fmt(vp)}\,\mathrm{m/s}$. Quanto tempo dura a subida a pé?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+O comprimento da escada é $L=v_e t_e=\Sexpr{fmt(L)}\,\mathrm{m}$. Com os degraus parados, $t=L/v_p=\Sexpr{fmt(t)}\,\mathrm{s}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: FMABC 2027 Q51; adaptacao parametrizada de prova real; transcricao original conferida.
+%% URL: https://provas.professorfilatte.com.br/fmabc-2027-fisica-questao-51
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteFMABC2027Q51QuizEscadaParada}
+%% \exsection{Mecanica; Cinematica; MU}

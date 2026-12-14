@@ -1,0 +1,36 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
+mc <- sample(c(60,70,80),1)
+mb <- sample(c(10,15,20),1)
+me <- sample(c(5,10),1)
+M <- mc+mb+me
+a <- sample(c(0.5,1,2),1)
+F <- M*a
+v <- sample(c(6,8,10,12),1)
+d <- v^2/(2*a)
+values <- c(v,v/2,2*v,sqrt(2*F*d/mc),sqrt(2*F*d/(mc+mb)))
+alternativas <- num(values,"m/s")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Um entregador de massa $\Sexpr{mc}\,\mathrm{kg}$ pedala uma bicicleta de massa $\Sexpr{mb}\,\mathrm{kg}$ e transporta uma carga de $\Sexpr{me}\,\mathrm{kg}$. Partindo do repouso numa pista plana, o conjunto fica sujeito a uma resultante horizontal constante de $\Sexpr{fmt(F)}\,\mathrm{N}$.
+
+Qual é a rapidez do conjunto após percorrer $\Sexpr{fmt(d)}\,\mathrm{m}$?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+A massa total é $\Sexpr{M}\,\mathrm{kg}$. A aceleração é $a=F_R/M=\Sexpr{fmt(a)}\,\mathrm{m/s^2}$. Por Torricelli, $v=\sqrt{2ad}=\Sexpr{v}\,\mathrm{m/s}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: PUC-SP 2026 Inverno Q13; variante adaptada com redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/puc-sp-2026-inverno-fisica-questao-13
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilattePUCSP2026Q13QuizCiclistaEntrega}
+%% \exsection{Mecanica; Segunda lei; MUV}

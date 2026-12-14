@@ -1,0 +1,26 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+k <- 50
+alternativas <- c("Os dois têm a mesma aceleração gravitacional, pois a resistência do ar é desprezível.","O mais pesado cai com aceleração maior por ter mais massa.","Os dois têm o mesmo peso, porque estão na Lua.","Na Lua não existe força gravitacional.","O mais leve cai com aceleração maior porque oferece menor inércia.")
+
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Na missão Apollo 15, em 1971, David Scott soltou simultaneamente um martelo geológico e uma pena de falcão, da mesma altura, sobre a superfície lunar. O martelo tinha cerca de $\Sexpr{k}$ vezes a massa da pena. Os objetos atingiram juntos o solo, diferentemente do que se observaria em condições usuais na Terra. Qual afirmação explica o resultado?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+Na ausência de resistência apreciável do ar, o peso é a única força relevante: $ma=mg$, de modo que $a=g$, independentemente da massa. Os pesos não são iguais, mas as acelerações são.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: FAMERP 2026 Q63; variante adaptada com redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/famerp-2026-fisica-questao-63
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteFamerp2026Q63QuizQuedaVacuo}
+%% \exsection{Mecanica; Segunda lei; Queda livre}

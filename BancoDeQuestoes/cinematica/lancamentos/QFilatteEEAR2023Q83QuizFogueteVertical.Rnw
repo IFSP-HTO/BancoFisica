@@ -1,0 +1,30 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+T <- sample(c(2,4,6,8),1)
+R <- 5*T^2
+H <- R/2
+values <- c(H,H/2,R,2*R,H/4)
+alternativas <- paste0("$",fmt(values),"\\,\\mathrm{m}$")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Em uma feira de ciências, um foguete de garrafa é lançado do solo a $45^\circ$ e retorna ao nível inicial após $\Sexpr{T}\,\mathrm{s}$, tendo alcançado $\Sexpr{R}\,\mathrm{m}$ na horizontal.
+
+Se fosse lançado verticalmente para cima com a mesma rapidez inicial, qual seria a altura máxima? Despreze a resistência do ar e adote $g=10\,\mathrm{m/s^2}$.
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+A $45^\circ$, o alcance é $R=v_0^2/g$. No lançamento vertical, $H=v_0^2/(2g)=R/2=\Sexpr{fmt(H)}\,\mathrm{m}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: EEAR 2023 CFS 2 Q83; variante adaptada com redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/eear-2023-cfs-2-fisica-questao-83
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteEEAR2023Q83QuizFogueteVertical}
+%% \exsection{Mecanica; Lancamento obliquo; Lancamento vertical}

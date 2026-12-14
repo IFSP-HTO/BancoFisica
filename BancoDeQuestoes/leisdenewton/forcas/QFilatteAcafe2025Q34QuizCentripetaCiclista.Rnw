@@ -1,0 +1,25 @@
+<<echo=FALSE, results=hide>>=
+alternativas <- c("$m\\omega^2R$","$N-m\\omega^2R$","$N$","$m\\omega^2R+N$","$m\\omega^2/R$")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Em uma prova de ciclismo de pista, um atleta percorre uma circunferência de raio $R$ com velocidade angular constante $\omega$. A massa conjunta do atleta e da bicicleta é $m$; a intensidade da força normal da pista é $N$.
+
+Qual expressão representa a resultante centrípeta?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+A rapidez tangencial é $v=|\omega|R$. A resultante radial tem intensidade $F_c=mv^2/R=m\omega^2R$. Não se deve adicionar a normal a essa resultante.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: ACAFE 2025 Verao Q34; adaptacao fiel ao tipo de resposta original; fonte reaberta e conferida.
+%% URL: https://provas.professorfilatte.com.br/acafe-2025-verao-fisica-questao-34
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteAcafe2025Q34QuizCentripetaCiclista}
+%% \exsection{Mecanica; Dinamica circular; Segunda lei}

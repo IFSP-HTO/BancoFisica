@@ -1,0 +1,30 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,3),trim=TRUE,scientific=FALSE),fixed=TRUE)
+num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
+b <- sample(c(1.2,1.3,1.5,1.8,2.0),1)
+d <- 9.6*b
+k <- round(d/10,2)
+alternativas <- paste0("$",fmt(c(k,k,k,3*b,3*b)),"\\times10^{",c(25,22,24,17,14),"}\\,\\mathrm{m}$")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Após a primeira detecção direta de ondas gravitacionais pelo LIGO, outras observações de fontes distantes se tornaram possíveis. Suponha, em um modelo de propagação uniforme, que uma dessas ondas leve $\Sexpr{fmt(b)}$ bilhão de anos para chegar à Terra. Sua rapidez é aproximadamente $3{,}0\times10^8\,\mathrm{m/s}$, e um ano equivale a cerca de $3{,}2\times10^7\,\mathrm{s}$.
+
+Qual é a distância percorrida pela onda, em metros, nesse modelo?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+Convertendo o tempo em segundos, $t=\Sexpr{fmt(b)}\times10^9\cdot3{,}2\times10^7$. Multiplicando por $c=3{,}0\times10^8\,\mathrm{m/s}$, obtemos aproximadamente $\Sexpr{fmt(k)}\times10^{25}\,\mathrm{m}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: UNICAMP 2027 Q63; adaptacao parametrizada de prova real; transcricao original conferida.
+%% URL: https://provas.professorfilatte.com.br/unicamp-2027-fisica-questao-63
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteUnicamp2027Q63QuizOndaGravitacional}
+%% \exsection{Mecanica; Cinematica; MU; Notacao cientifica}

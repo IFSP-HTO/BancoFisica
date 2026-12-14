@@ -1,0 +1,35 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
+v0 <- sample(c(2,4,6,8),1)
+T <- sample(4:6,1)
+t <- T/2
+H <- v0*T+5*T^2
+d <- v0*t+5*t^2
+h <- H-d
+values <- c(h,d,H,H/2,h+v0*t)
+if(length(unique(values))<5) values[5] <- 2*H
+alternativas <- num(values,"m")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Do alto de uma ponte, uma pedra é lançada verticalmente para baixo com rapidez inicial de $\Sexpr{v0}\,\mathrm{m/s}$. Ela atinge a água $\Sexpr{T}\,\mathrm{s}$ depois. Despreze o ar e adote $g=10\,\mathrm{m/s^2}$.
+
+A que altura da água se encontra a pedra após $\Sexpr{fmt(t)}\,\mathrm{s}$ de movimento?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+A distância total de queda é $H=v_0T+gT^2/2=\Sexpr{H}\,\mathrm{m}$. No instante solicitado, a pedra já desceu $d=v_0t+gt^2/2=\Sexpr{fmt(d)}\,\mathrm{m}$. A altura restante é $H-d=\Sexpr{fmt(h)}\,\mathrm{m}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: FAMECA 2026 2o dia Q15(b); adaptacao da alinea discursiva b para escolha unica; fonte conferida.
+%% URL: https://provas.professorfilatte.com.br/fameca-2026-2o-dia-fisica-questao-15
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteFameca2026Q15QuizPedraPonte}
+%% \exsection{Mecanica; Lancamento vertical; MUV}
