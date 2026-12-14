@@ -1,0 +1,28 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
+p <- sample(1:4)
+fr <- c("Peso e normal sobre um mesmo corpo não constituem um par de ação e reação.","Um ponto material em MCU possui força resultante não nula.","Um ponto material em equilíbrio pode estar em repouso ou em movimento retilíneo uniforme.","Para um corpo extenso em equilíbrio estático, a resultante de forças e o torque resultante são nulos.")
+fa <- c("Peso e normal sobre um mesmo corpo sempre constituem um par de ação e reação.","Um ponto material em MCU tem aceleração nula.","Um ponto material em equilíbrio necessariamente está em repouso.","Para um corpo extenso em equilíbrio estático, basta a resultante de forças ser nula.")
+alternativas <- c(fr[p],fa)
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Considere as leis de Newton em um referencial inercial. Assinale a única afirmação correta.
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+Peso e normal atuam no mesmo corpo e não formam um par de ação e reação. No MCU, há aceleração centrípeta. Equilíbrio de um ponto material significa velocidade vetorial constante, inclusive zero. Para equilíbrio estático de um corpo extenso, resultante de forças e de torques devem ser nulas.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: PUC-PR 2026 Inverno Q26; variante adaptada com redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/puc-pr-2026-inverno-fisica-questao-26
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilattePUCPR2026Q26QuizEquilibrioNewton}
+%% \exsection{Mecanica; Leis de Newton; Equilibrio; MCU}
