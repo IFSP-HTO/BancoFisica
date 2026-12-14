@@ -1,0 +1,29 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+v <- sample(c(10,20,30,40),1)
+H <- v^2/20
+values <- c(H,H/2,2*H,4*H,H/4)
+alternativas <- paste0("$",fmt(values),"\\,\\mathrm{m}$")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Em uma competição escolar de foguetes, duas equipes lançam seus projéteis do solo com rapidez inicial de $\Sexpr{v}\,\mathrm{m/s}$ e ângulos complementares. Admita trajetórias ideais, sem resistência do ar, após o lançamento, e $g=10\,\mathrm{m/s^2}$.
+
+Qual é a soma das alturas máximas atingidas pelos dois projéteis?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+Para os ângulos $\theta$ e $90^\circ-\theta$, as alturas são $v^2\sin^2\theta/(2g)$ e $v^2\cos^2\theta/(2g)$. Como $\sin^2\theta+\cos^2\theta=1$, a soma é $v^2/(2g)=\Sexpr{fmt(H)}\,\mathrm{m}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: UECE 2023.1 Q41; variante adaptada com redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/uece-2023-1-fisica-questao-41
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteUECE2023Q41QuizSomaAlturas}
+%% \exsection{Mecanica; Lancamento obliquo; Angulos complementares}
