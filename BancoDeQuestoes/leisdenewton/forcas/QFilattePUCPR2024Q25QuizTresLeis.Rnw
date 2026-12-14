@@ -1,0 +1,33 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,3),trim=TRUE,scientific=FALSE),fixed=TRUE)
+num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
+alternativas <- c("Somente I.","I e II.","I e III.","Somente II.","II e III.")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Analise três afirmações sobre a mecânica newtoniana.
+
+I. Sem força resultante, um corpo tende a manter o repouso ou o movimento retilíneo uniforme.
+
+II. A velocidade de uma partícula sempre tem a direção e o sentido da força resultante que atua sobre ela naquele instante.
+
+III. Em certas situações, peso e força normal exercidos sobre um mesmo objeto formam um par de ação e reação.
+
+Quais estão corretas?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+A primeira afirmação expressa a inércia. A segunda confunde velocidade com aceleração: a resultante determina a aceleração. A terceira é falsa, pois um par de ação e reação atua em corpos diferentes.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: PUC-PR 2024 Q25; adaptacao parametrizada de prova real; transcricao original conferida.
+%% URL: https://provas.professorfilatte.com.br/puc-pr-2024-fisica-questao-25
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilattePUCPR2024Q25QuizTresLeis}
+%% \exsection{Mecanica; Leis de Newton; Conceitual}
