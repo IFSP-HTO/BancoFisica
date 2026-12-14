@@ -1,0 +1,42 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
+f <- sample(c(15,20,25,30,40),1)
+rpm <- 60*f
+correta <- sample(c(TRUE,FALSE),1)
+fprop <- if(correta) f else f+5
+truth <- c(correta,FALSE,TRUE,TRUE)
+seqtxt <- function(z) paste(ifelse(z,"V","F"),collapse=" -- ")
+d <- rbind(truth, !truth, c(!truth[1],truth[-1]), c(truth[1],TRUE,TRUE,TRUE),c(truth[1],FALSE,FALSE,TRUE))
+alternativas <- apply(d,1,seqtxt)
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Julgue as afirmações sobre o movimento circular uniforme.
+
+I. Um motor que gira a $\Sexpr{rpm}\,\mathrm{rpm}$ tem frequência de $\Sexpr{fprop}\,\mathrm{Hz}$.
+
+II. A unidade hertz representa o número de voltas por minuto.
+
+III. O módulo da velocidade tangencial é dado por $v=|\omega|r$.
+
+IV. Para velocidade angular constante, $\varphi=\varphi_0+\omega t$.
+
+Qual é a sequência correta?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+A frequência vale $\Sexpr{rpm}/60=\Sexpr{f}\,\mathrm{Hz}$; portanto I é \Sexpr{if(correta) "verdadeira" else "falsa"}. Hertz é ciclo por segundo, logo II é falsa. III e IV são verdadeiras pelas relações cinemáticas do MCU.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: EEAR 2026 CFS 1 Q55; variante adaptada com redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/eear-2026-cfs-1-fisica-questao-55
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteEEAR2026Q55QuizConceitosMCU}
+%% \exsection{Mecanica; MCU; Conceitual}
