@@ -1,0 +1,34 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+r <- sample(c(3,4,5,6),1)
+T <- sample(c(2,3,4,6),1)
+v <- 6*r/T
+t1 <- sample(1:3,1)
+dt <- sample(c(2,4,6),1)
+t2 <- t1+dt
+d <- v*dt
+values <- c(T,T/2,2*T,3*T,T/3)
+alternativas <- paste0("$",fmt(values),"\\,\\mathrm{s}$")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Um móvel percorre uma pista circular de raio $\Sexpr{r}\,\mathrm{m}$ com rapidez constante. Entre os instantes $\Sexpr{t1}\,\mathrm{s}$ e $\Sexpr{t2}\,\mathrm{s}$, ele percorre $\Sexpr{fmt(d)}\,\mathrm{m}$ ao longo da pista.
+
+Adote $\pi=3$. Qual é o período do movimento?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+A rapidez é $v=d/(t_2-t_1)=\Sexpr{fmt(v)}\,\mathrm{m/s}$. Uma volta mede $2\pi r=\Sexpr{6*r}\,\mathrm{m}$. Assim, $T=2\pi r/v=\Sexpr{T}\,\mathrm{s}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: EEAR 2023 CFS 1 Q74; variante adaptada com redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/eear-2023-cfs-1-fisica-questao-74
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteEEAR2023Q74QuizPeriodoPista}
+%% \exsection{Mecanica; MCU; Periodo}
