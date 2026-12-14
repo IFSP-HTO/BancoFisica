@@ -1,0 +1,43 @@
+<<echo=FALSE, results=hide>>=
+vb <- sample(c(8,12,16,20),1)
+vc <- vb/4
+t <- sample(c(15,30,45,60),1)
+L <- vb*t
+vd <- vb+vc
+vu <- vb-vc
+fmt <- function(x) sub(".", "{,}", format(x,trim=TRUE,scientific=FALSE),fixed=TRUE)
+alternativas <- paste0("$",fmt(c(t,2*t,t/2,L/vd,L/vu)),"\\,\\mathrm{s}$")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Um barco motorizado navega em um rio de largura $\Sexpr{L}\,\mathrm{m}$ e correnteza uniforme. Em relação às margens, suas velocidades máximas em módulo são $\Sexpr{vd}\,\mathrm{m/s}$ a favor da correnteza e $\Sexpr{vu}\,\mathrm{m/s}$ contra a correnteza.
+
+Ao orientar o barco perpendicularmente à correnteza e navegar com rapidez máxima em relação à água, qual é o menor tempo necessário para chegar à outra margem?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+
+\begin{solution}
+Sejam $v_b$ a rapidez máxima do barco em relação à água e $v_c$ a rapidez da correnteza. Temos
+\[
+v_b+v_c=\Sexpr{vd},\qquad v_b-v_c=\Sexpr{vu}
+\]
+em $\mathrm{m/s}$. Somando, $v_b=\Sexpr{vb}\,\mathrm{m/s}$. A correnteza atua paralelamente às margens, enquanto a componente transversal da velocidade do barco é $v_b$. Por isso, o menor tempo é
+\[
+t=\frac{L}{v_b}=\frac{\Sexpr{L}}{\Sexpr{vb}}=\Sexpr{t}\,\mathrm{s}.
+\]
+O barco chega à margem oposta deslocado no sentido da correnteza.
+\end{solution}
+
+%% META-INFORMATION
+%% Fonte: UFJF 2024 PISM Modulo I 2o dia Q13; adaptacao de questao real; redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/ufjf-2024-pism-modulo-1-fisica-questao-13
+%% SOURCE-VISUAL: none
+%% Preflight: caderno original inspecionado na curadoria anterior, sem visual no enunciado ou alternativas; transcricao reconferida.
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteUFJF2024Q13QuizTravessiaRio}
+%% \exsection{Mecanica; Cinematica; Vetores; Composicao de velocidades; Travessia de rio}
