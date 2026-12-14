@@ -1,0 +1,44 @@
+<<echo=FALSE, results=hide>>=
+r <- sample(c(2,3,4,5),1)
+f <- sample(c(10,15,20,25,30),1)
+v <- 6*r*f/100
+rpm <- 60*f
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+values <- c(rpm,f,30*f,120*f,6*f)
+stopifnot(length(unique(values))==5L)
+alternativas <- paste0("$",values,"\\,\\mathrm{rpm}$")
+include_supplement("Famema2026Q36Skate.png")
+@
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\begin{question}
+Uma pessoa anda de skate em uma pista horizontal com velocidade constante de $\Sexpr{fmt(v)}\,\mathrm{m/s}$. As rodas têm raio $r=\Sexpr{r}\,\mathrm{cm}$ e rolam sem deslizar.
+
+\begin{center}
+\includegraphics[width=0.65\linewidth,keepaspectratio]{Famema2026Q36Skate.png}
+\end{center}
+
+Adote $\pi=3$. Qual é a frequência de rotação das rodas, em rotações por minuto (rpm)?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+A cada volta, o skate percorre a distância $2\pi r$. Assim,
+\[
+f=\frac{v}{2\pi r}
+=\frac{\Sexpr{fmt(v)}}{2\cdot 3\cdot\Sexpr{fmt(r/100)}}
+=\Sexpr{f}\,\mathrm{Hz}.
+\]
+Como um minuto possui 60 segundos, a frequência em rpm é $60f=\Sexpr{rpm}\,\mathrm{rpm}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: FAMEMA 2026, Prova II, versao 1, Q36; variante adaptada.
+%% URL: https://provas.professorfilatte.com.br/famema-2026-fisica-questao-36
+%% SOURCE-VISUAL: adapted-approved
+%% Figura parametrizada fornecida pelo responsavel em 13/12/2026, convertida de WebP para PNG sem redimensionamento; verificar permissao de redistribuicao.
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteFamema2026Q36QuizSkateRPM}
+%% \exsection{Mecanica; Cinematica; MCU; Rolamento; Frequencia}
