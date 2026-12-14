@@ -11,7 +11,7 @@ v <- sqrt(vx^2+vy^2)
 values <- c(v,vx,vy,vx+vy,2*v)
 stopifnot(length(unique(values))==5L, H>h, d>0, v==round(v))
 alternativas <- paste0("$",values,"\\,\\mathrm{m/s}$")
-include_supplement("PUCRio2025G3Q17Canhao.png")
+include_supplement("PUCRio2025G3Q17Canhao.png", dir="../../figuras")
 @
 \usepackage[utf8]{inputenc}
 \usepackage{graphicx}
