@@ -26,7 +26,7 @@ answerlist(alternativas)
 A distância total de queda é $H=v_0T+gT^2/2=\Sexpr{H}\,\mathrm{m}$. No instante solicitado, a pedra já desceu $d=v_0t+gt^2/2=\Sexpr{fmt(d)}\,\mathrm{m}$. A altura restante é $H-d=\Sexpr{fmt(h)}\,\mathrm{m}$.
 \end{solution}
 %% META-INFORMATION
-%% Fonte: FAMECA 2026 2o dia Q15; variante adaptada com redacao e solucao proprias.
+%% Fonte: FAMECA 2026 2o dia Q15(b); adaptacao da alinea discursiva b para escolha unica; fonte conferida.
 %% URL: https://provas.professorfilatte.com.br/fameca-2026-2o-dia-fisica-questao-15
 %% SOURCE-VISUAL: none
 %% \extype{schoice}
