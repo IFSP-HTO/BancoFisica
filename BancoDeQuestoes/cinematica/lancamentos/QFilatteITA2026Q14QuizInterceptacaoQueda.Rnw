@@ -1,0 +1,37 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
+t <- sample(c(2,3,4),1)
+vx <- sample(c(6,8,12,16),1)
+vy <- if(vx %in% c(6,12)) vx*4/3 else vx*3/4
+H <- 5*t^2
+# manter h positivo: escolher velocidade vertical de modo consistente
+while(vy*t >= H){t <- t+1; H <- 5*t^2}
+h <- H-vy*t
+D <- vx*t
+v <- sqrt(vx^2+vy^2)
+values <- c(v,vx,vy,vx+vy,2*v)
+alternativas <- num(values,"m/s")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Uma esfera é abandonada do repouso a $\Sexpr{H}\,\mathrm{m}$ do solo. Simultaneamente, outra esfera é lançada obliquamente de uma plataforma situada a $\Sexpr{D}\,\mathrm{m}$, na horizontal, da linha de queda, e a $\Sexpr{h}\,\mathrm{m}$ de altura. As esferas se encontram exatamente ao atingirem o solo.
+
+Considere $g=10\,\mathrm{m/s^2}$ e despreze a resistência do ar. Qual é o módulo da velocidade inicial da segunda esfera?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+A primeira esfera cai durante $t=\sqrt{2H/g}=\Sexpr{t}\,\mathrm{s}$. As duas possuem a mesma aceleração gravitacional, de modo que a velocidade relativa é constante. As componentes iniciais necessárias são $v_x=D/t=\Sexpr{vx}$ e $v_y=(H-h)/t=\Sexpr{vy}$, em m/s. Logo $v=\sqrt{v_x^2+v_y^2}=\Sexpr{v}\,\mathrm{m/s}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: ITA 2026 1a fase Q14; variante adaptada com redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/ita-2026-fisica-questao-14
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteITA2026Q14QuizInterceptacaoQueda}
+%% \exsection{Mecanica; Lancamento obliquo; Movimento relativo}
