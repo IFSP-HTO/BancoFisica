@@ -7,7 +7,7 @@ fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE)
 values <- c(rpm,f,30*f,120*f,6*f)
 stopifnot(length(unique(values))==5L)
 alternativas <- paste0("$",values,"\\,\\mathrm{rpm}$")
-include_supplement("Famema2026Q36Skate.png")
+include_supplement("Famema2026Q36Skate.png", dir="../../figuras")
 @
 \usepackage[utf8]{inputenc}
 \usepackage{graphicx}
