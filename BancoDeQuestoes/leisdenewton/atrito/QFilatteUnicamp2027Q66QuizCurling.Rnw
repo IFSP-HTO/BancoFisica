@@ -1,0 +1,35 @@
+<<echo=FALSE, results=hide>>=
+m <- sample(c(16,18,20,22,24),1)
+mk <- sample(c(0.02,0.03,0.04),1)
+me <- 5*mk
+g <- 10
+F <- mk*m*g
+values <- c(F,me*m*g,F/g,F/2,2*F)
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+stopifnot(length(unique(round(values,2)))==5L)
+alternativas <- paste0("$",fmt(values),"\\,\\mathrm{N}$")
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+No curling, um disco de granito desliza sobre uma pista de gelo horizontal. Considere um disco de massa $\Sexpr{m}\,\mathrm{kg}$ e coeficientes de atrito estático $\mu_e=\Sexpr{fmt(me)}$ e cinético $\mu_c=\Sexpr{fmt(mk)}$ entre o disco e o gelo.
+
+Adote $g=10\,\mathrm{m/s^2}$. Qual é o módulo da força de atrito durante o deslizamento?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+Como há deslizamento, utiliza-se o coeficiente de atrito cinético. A normal é $N=mg$. Logo,
+\[
+F_{at}=\mu_c mg=\Sexpr{fmt(mk)}\cdot\Sexpr{m}\cdot10=\Sexpr{fmt(F)}\,\mathrm{N}.
+\]
+\end{solution}
+%% META-INFORMATION
+%% Fonte: UNICAMP 2027, 1a fase, Q66; variante adaptada.
+%% URL: https://provas.professorfilatte.com.br/unicamp-2027-fisica-questao-66
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteUnicamp2027Q66QuizCurling}
+%% \exsection{Mecanica; Leis de Newton; Atrito}
