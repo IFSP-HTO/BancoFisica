@@ -1,0 +1,31 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,3),trim=TRUE,scientific=FALSE),fixed=TRUE)
+mu <- sample(c(0.25,0.5),1)
+a <- 10*(0.6+mu*0.8)
+v <- sample(c(8,10,12,16),1)
+d <- v^2/(2*a)
+values <- c(d,2*d,d/2,v^2/12,v^2/(20*(0.6-mu*0.8)))
+
+alternativas <- paste0("$",fmt(values),"\\,\\mathrm{m}$")
+stopifnot(length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Uma caixa recebe um impulso inicial e passa a subir uma rampa com rapidez de $\Sexpr{v}\,\mathrm{m/s}$. Depois do impulso não há força aplicada à caixa. O coeficiente de atrito cinético é $\mu_c=\Sexpr{fmt(mu)}$.
+
+Adote $g=10\,\mathrm{m/s^2}$, $\sin\theta=0{,}6$ e $\cos\theta=0{,}8$. Qual distância a caixa percorre rampa acima até parar pela primeira vez?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+Durante a subida, tanto a componente tangencial do peso quanto o atrito atuam rampa abaixo. A desaceleração tem módulo $g(\sin\theta+\mu_c\cos\theta)=\Sexpr{fmt(a)}\,\mathrm{m/s^2}$. Pela equação de Torricelli, $0=v_0^2-2ad$, donde $d=\Sexpr{fmt(d)}\,\mathrm{m}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: elaboracao propria para recuperacao final 2026; item complementar, nao transcricao de vestibular.
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QRecFinal2026QuizRampaSubidaDistancia}
+%% \exsection{Mecanica; Leis de Newton; Plano inclinado; Atrito cinetico; MUV}
