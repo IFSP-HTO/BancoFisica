@@ -1,0 +1,30 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,3),trim=TRUE,scientific=FALSE),fixed=TRUE)
+num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
+m <- sample(c(2.4,2.6,2.8,3.0),1)
+a <- sample(c(1.5,2,2.5,3),1)
+F <- m*(10+a)
+alternativas <- num(c(a,a/2,2*a,10+a,10),"m/s^2")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+O foguete Saturno V foi empregado nas missões Apollo. Em uma simulação inspirada em seu lançamento, um foguete de massa $\Sexpr{fmt(m)}\times10^6\,\mathrm{kg}$ é impulsionado verticalmente por motores que exercem força de $\Sexpr{fmt(F)}\times10^6\,\mathrm{N}$ para cima.
+
+Despreze a resistência do ar e adote $g=10\,\mathrm{m/s^2}$. Qual é o módulo de sua aceleração inicial em relação ao solo?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+A resultante vertical é a diferença entre a força propulsora e o peso. Assim, $a=(F-mg)/m=\Sexpr{fmt(a)}\,\mathrm{m/s^2}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: USCS 2024 Q37; adaptacao parametrizada de prova real; transcricao original conferida.
+%% URL: https://provas.professorfilatte.com.br/uscs-2024-fisica-questao-37
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteUSCS2024Q37QuizSaturnoV}
+%% \exsection{Mecanica; Leis de Newton; Segunda lei}
