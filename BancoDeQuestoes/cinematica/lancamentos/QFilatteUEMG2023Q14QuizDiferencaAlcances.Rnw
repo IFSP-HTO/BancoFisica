@@ -2,7 +2,8 @@
 v <- sample(c(10,20,30,40),1)
 R45 <- v^2/10
 R30 <- .86*R45
-alternativas <- c(paste0("A equipe vermelha supera ",R45*.75," m."),paste0("A equipe verde alcança exatamente ",R45*.5," m."),paste0("A equipe azul não chega a ",R45*.7," m."),"A equipe verde supera as outras duas.","Os três foguetes atingem o mesmo alcance.")
+fmt <- function(x) format(x,trim=TRUE,decimal.mark=",",scientific=FALSE)
+alternativas <- c(paste0("A equipe vermelha supera ",fmt(R45*.75)," m."),paste0("A equipe verde alcança exatamente ",fmt(R45*.5)," m."),paste0("A equipe azul não chega a ",fmt(R45*.7)," m."),"A equipe verde supera as outras duas.","Os três foguetes atingem o mesmo alcance.")
 stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
 @
 \usepackage[utf8]{inputenc}
@@ -16,7 +17,7 @@ answerlist(alternativas)
 @
 \end{question}
 \begin{solution}
-O alcance vale $v_0^2\sin(2\theta)/g$. Azul e vermelha atingem $\Sexpr{R45}\,\mathrm{m}$; verde atinge $\Sexpr{R30}\,\mathrm{m}$. Portanto, somente a afirmação sobre a equipe vermelha é verdadeira.
+O alcance vale $v_0^2\sin(2\theta)/g$. Azul e vermelha atingem $\Sexpr{R45}\,\mathrm{m}$; verde atinge $\Sexpr{fmt(R30)}\,\mathrm{m}$. Portanto, somente a afirmação sobre a equipe vermelha é verdadeira.
 \end{solution}
 %% META-INFORMATION
 %% Fonte: UEMG 2023 Q14; adaptacao fiel ao tipo de resposta original; fonte reaberta e conferida.
