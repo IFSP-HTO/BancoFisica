@@ -1,0 +1,42 @@
+<<echo=FALSE, results=hide>>=
+m <- sample(5:10,1)
+p <- 0:4
+alternativas <- paste0("$",m-p,"$ e $",m+p,"$")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+A soma de dois vetores de mesma direção e mesmo sentido tem módulo igual a $\Sexpr{2*m}$. Mantendo seus módulos e tornando os vetores perpendiculares, o módulo da soma passa a ser $\Sexpr{m}\sqrt{2}$.
+
+Quais são os módulos dos dois vetores?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+
+\begin{solution}
+Denotando os módulos por $a$ e $b$, as duas condições fornecem
+\[
+a+b=\Sexpr{2*m},\qquad a^2+b^2=\Sexpr{2*m^2}.
+\]
+Elevando a primeira equação ao quadrado e usando a segunda,
+\[
+2ab=\Sexpr{4*m^2}-\Sexpr{2*m^2}=\Sexpr{2*m^2}.
+\]
+Assim, $ab=\Sexpr{m^2}$. Segue que
+\[
+(a-b)^2=a^2+b^2-2ab=0.
+\]
+Logo $a=b=\Sexpr{m}$.
+\end{solution}
+
+%% META-INFORMATION
+%% Fonte: EEAR 2018 CFS 2 Q84; adaptacao de questao real; redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/eear-2018-cfs-2-fisica-questao-84
+%% SOURCE-VISUAL: none
+%% Preflight: caderno original inspecionado na curadoria anterior, sem visual no enunciado ou alternativas; transcricao reconferida.
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteEEAR2018Q84QuizModulosParalelosPerpendiculares}
+%% \exsection{Mecanica; Cinematica; Vetores; Soma vetorial; Sistema de equacoes}

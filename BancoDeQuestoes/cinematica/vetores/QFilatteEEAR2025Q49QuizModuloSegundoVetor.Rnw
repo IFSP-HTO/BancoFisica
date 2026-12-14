@@ -1,0 +1,44 @@
+<<echo=FALSE, results=hide>>=
+k <- sample(4:8,1)
+n <- k^2-k+1
+alternativas <- paste0("$",c(k,k-2,k-1,k+1,k+2),"x$")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Dois vetores não nulos $\vec A$ e $\vec B$ aplicados a um mesmo ponto formam entre si um ângulo de $120^\circ$. O módulo de $\vec A$ é $x>0$, e o módulo da soma $\vec A+\vec B$ é $x\sqrt{\Sexpr{n}}$.
+
+Qual é o módulo de $\vec B$?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+
+\begin{solution}
+Pela regra do paralelogramo,
+\[
+|\vec A+\vec B|^2=A^2+B^2+2AB\cos120^\circ.
+\]
+Como $\cos120^\circ=-1/2$, resulta
+\[
+\Sexpr{n}x^2=x^2+B^2-xB.
+\]
+Dividindo por $x^2$ e definindo $u=B/x$, obtemos
+\[
+u^2-u-\Sexpr{n-1}=0
+\quad\Longrightarrow\quad
+(u-\Sexpr{k})(u+\Sexpr{k-1})=0.
+\]
+A raiz negativa é incompatível com um módulo. Portanto, $B=\Sexpr{k}x$.
+\end{solution}
+
+%% META-INFORMATION
+%% Fonte: EEAR 2025 CFS 2 Q49; adaptacao de questao real; redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/eear-2025-cfs-2-fisica-questao-49
+%% SOURCE-VISUAL: none
+%% Preflight: caderno original inspecionado na curadoria anterior, sem visual no enunciado ou alternativas; transcricao reconferida.
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteEEAR2025Q49QuizModuloSegundoVetor}
+%% \exsection{Mecanica; Cinematica; Vetores; Soma vetorial; Lei dos cossenos}

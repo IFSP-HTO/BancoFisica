@@ -1,0 +1,36 @@
+<<echo=FALSE, results=hide>>=
+alternativas <- c("$\\cos\\theta$","$\\sin\\theta$","$\\tan\\theta$","$\\cot\\theta$","$1/\\cos\\theta$")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Duas partículas $A$ e $B$ iniciam simultaneamente movimentos retilíneos uniformes na origem de um plano cartesiano. A primeira segue o semieixo positivo de $x$ com rapidez $V_A$. A segunda, com rapidez $V_B$, segue uma direção que faz um ângulo agudo $\theta$ com esse semieixo, no primeiro quadrante.
+
+Para que o vetor $\overrightarrow{AB}$ permaneça vertical em todos os instantes posteriores à partida, qual deve ser a razão $V_A/V_B$?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+
+\begin{solution}
+As posições horizontais são
+\[
+x_A(t)=V_At,\qquad x_B(t)=V_B\cos\theta\,t.
+\]
+A componente horizontal de $\overrightarrow{AB}$ é $x_B-x_A$. Para que seja nula em todo instante $t>0$, é necessário
+\[
+V_A=V_B\cos\theta.
+\]
+Assim, $V_A/V_B=\cos\theta$.
+\end{solution}
+
+%% META-INFORMATION
+%% Fonte: UECE 2026.1 Q43; adaptacao de questao real; redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/uece-2026-1-fisica-questao-43
+%% SOURCE-VISUAL: none
+%% Preflight: caderno original inspecionado na curadoria anterior, sem visual no enunciado ou alternativas; transcricao reconferida.
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteUECE2026Q43QuizAlinhamentoVertical}
+%% \exsection{Mecanica; Cinematica; Vetores; Componentes de velocidade; MRU no plano}
