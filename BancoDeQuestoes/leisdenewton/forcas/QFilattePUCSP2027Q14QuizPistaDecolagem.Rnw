@@ -1,0 +1,36 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
+m <- sample(c(30,40,50),1)
+a <- sample(c(2,3,4),1)
+Fres <- m*a
+Fresist <- Fres/2
+Fmotor <- Fres+Fresist
+v <- sample(c(48,60,72),1)
+vk <- 3.6*v
+d <- v^2/(2*a)
+values <- c(d,d/1.5,d/2,2*d,vk^2/(2*a))
+alternativas <- num(values,"m")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Um avião de massa $\Sexpr{m}$ toneladas inicia a corrida de decolagem do repouso. A força propulsora tem módulo $\Sexpr{Fmotor}\,\mathrm{kN}$ e as resistências ao movimento totalizam $\Sexpr{Fresist}\,\mathrm{kN}$. Ambas são constantes.
+
+Que distância a aeronave percorre até atingir $\Sexpr{fmt(vk)}\,\mathrm{km/h}$?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+A resultante horizontal é $F_R=\Sexpr{Fres}\,\mathrm{kN}$. Dividindo pela massa em toneladas (os fatores $10^3$ se cancelam), $a=\Sexpr{a}\,\mathrm{m/s^2}$. A velocidade final em SI é $\Sexpr{v}\,\mathrm{m/s}$. Por Torricelli, $d=v^2/(2a)=\Sexpr{fmt(d)}\,\mathrm{m}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: PUC-SP 2027 Q14; variante adaptada com redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/puc-sp-2027-fisica-questao-14
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilattePUCSP2027Q14QuizPistaDecolagem}
+%% \exsection{Mecanica; Segunda lei; MUV}
