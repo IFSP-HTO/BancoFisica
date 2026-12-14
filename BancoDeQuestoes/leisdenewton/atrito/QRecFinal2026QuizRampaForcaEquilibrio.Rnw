@@ -4,8 +4,7 @@ m <- sample(c(5,10,15,20),1)
 P <- 10*m
 mu <- sample(c(0.2,0.25,0.4,0.5),1)
 F <- P*(0.6-mu*0.8)
-values <- c(F,P*0.6,P*0.8,P*(0.6+mu*0.8),P)
-if(length(unique(round(values,4)))<5) values[5] <- 2*P
+values <- c(F,P*0.6,P*0.8,P,2*P)
 alternativas <- paste0("$",fmt(values),"\\,\\mathrm{N}$")
 stopifnot(length(unique(alternativas))==5L)
 @
