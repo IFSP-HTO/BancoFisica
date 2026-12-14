@@ -7,7 +7,7 @@ t2 <- sample(c(0.5,0.75,1),1)
 D <- va+vb+(va+vb2)*t2
 T <- 1+t2
 x <- va*T
-values <- c(x,va*t2,D-x, x+va,x/2)
+values <- c(x,va*t2,D-x,x+va,x+3*va)
 # Se as distancias a partir das duas cidades coincidirem, substituir distrator.
 if(length(unique(values))<5L) values[3] <- x+2*va
 fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
