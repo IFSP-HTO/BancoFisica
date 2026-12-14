@@ -1,0 +1,59 @@
+<<echo=FALSE, results=hide>>=
+g <- 10
+v0 <- sample(c(10,12,14,16,18,20,24,30),1)
+ts <- v0/g
+tf <- 2*ts
+h <- v0*ts/2
+fmt <- function(x) sub(".", "{,}", format(round(x,2),scientific=FALSE,trim=TRUE),fixed=TRUE)
+# Distratores: distancia total e fatores incorretos na area triangular.
+values <- c(h,2*h,0.5*h,3*h,4*h)
+stopifnot(length(unique(values))==5L)
+alternativas <- paste0("$",fmt(values),"\\,\\mathrm{m}$")
+solutions <- c(TRUE,FALSE,FALSE,FALSE,FALSE)
+@
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\begin{question}
+Um objeto é lançado verticalmente para cima a partir do solo. O gráfico representa sua velocidade escalar durante todo o movimento, desprezada a resistência do ar.
+
+\begin{center}
+<<bp2027q36, fig=TRUE, width=5.2, height=3.4, echo=FALSE, eps=FALSE, results=hide>>=
+op <- par(mar=c(3.6,4,0.8,1),mgp=c(2.2,0.6,0))
+plot(c(0,tf),c(v0,-v0),type="n",xlim=c(0,tf*1.10),
+     ylim=c(-v0*1.15,v0*1.15),xaxs="i",yaxs="i",
+     axes=FALSE,xlab="t (s)",ylab="v (m/s)")
+axis(1,at=c(0,ts,tf),labels=format(c(0,ts,tf),decimal.mark=",",trim=TRUE))
+axis(2,at=c(-v0,0,v0),las=1)
+abline(h=0,lwd=1.2)
+segments(tf,0,tf,-v0,lty=2)
+segments(0,-v0,tf,-v0,lty=2)
+lines(c(0,tf),c(v0,-v0),lwd=2.5)
+box()
+par(op)
+@
+\end{center}
+
+Qual é a altura máxima atingida pelo objeto em relação ao solo?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+No ponto mais alto da trajetória, a velocidade se anula. A altura máxima corresponde à área positiva sob o gráfico de velocidade até esse instante.
+\[
+H=\frac{v_0t_s}{2}=\frac{\Sexpr{v0}\cdot\Sexpr{fmt(ts)}}{2}
+=\Sexpr{fmt(h)}\,\mathrm{m}.
+\]
+A área abaixo do eixo corresponde à descida e não deve ser somada à altura máxima.
+\end{solution}
+
+%% META-INFORMATION
+%% Fonte: Beneficencia Portuguesa 2027, Medicina, Prova II, versao 1, Q36; variante adaptada.
+%% URL: https://provas.professorfilatte.com.br/beneficencia-portuguesa-2027-fisica-questao-36
+%% SOURCE-VISUAL: adapted-approved
+%% Grafico v x t gerado em R com velocidade inicial parametrizada, conforme autorizacao do responsavel em 13/12/2026.
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteBP2027Q36QuizAlturaGrafico}
+%% \exsection{Mecanica; Cinematica; Lancamento vertical; Graficos}
