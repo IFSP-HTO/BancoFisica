@@ -1,0 +1,33 @@
+<<echo=FALSE, results=hide>>=
+v <- sample(c(20,24,28,30),1)
+t <- sample(c(3,4,5,6),1)
+d <- v*t/2
+values <- c(d,2*d,d/2,1.5*d,3*d)
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+stopifnot(length(unique(round(values,2)))==5L)
+alternativas <- paste0("$",fmt(values),"\\,\\mathrm{m}$")
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Em um modelo simplificado da corrida de um guepardo, o animal parte do repouso e se desloca em linha reta com aceleração constante, atingindo $\Sexpr{v}\,\mathrm{m/s}$ após $\Sexpr{t}\,\mathrm{s}$.
+
+Qual distância ele percorre nesse intervalo?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+No MUV, a velocidade média é $(v_0+v)/2$. Como o animal parte do repouso,
+\[
+d=\frac{v}{2}t=\frac{\Sexpr{v}}{2}\cdot\Sexpr{t}=\Sexpr{fmt(d)}\,\mathrm{m}.
+\]
+\end{solution}
+%% META-INFORMATION
+%% Fonte: FACISB 2026, Q63; variante adaptada.
+%% URL: https://provas.professorfilatte.com.br/facisb-2026-fisica-questao-63
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteFacisb2026Q63QuizGuepardo}
+%% \exsection{Mecanica; Cinematica; MUV}
