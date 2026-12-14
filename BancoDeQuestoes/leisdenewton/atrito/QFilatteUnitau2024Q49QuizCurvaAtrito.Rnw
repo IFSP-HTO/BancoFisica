@@ -1,0 +1,36 @@
+<<echo=FALSE, results=hide>>=
+mu <- sample(c(0.4,0.5,0.8),1)
+v <- sample(c(10,12,16,20,24),1)
+g <- 10
+R <- v^2/(mu*g)
+values <- c(v,v/2,2*v,1.5*v,0.75*v)
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+stopifnot(length(unique(round(values,2)))==5L)
+alternativas <- paste0("$",fmt(values),"\\,\\mathrm{m/s}$")
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Um automóvel percorre uma curva circular em uma pista plana e horizontal de raio $\Sexpr{fmt(R)}\,\mathrm{m}$. O coeficiente de atrito estático entre os pneus e a pista é $\mu_e=\Sexpr{fmt(mu)}$. Considere $g=10\,\mathrm{m/s^2}$ e despreze a resistência do ar.
+
+Qual é a maior velocidade que o automóvel pode manter nessa curva sem derrapar?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+A força de atrito estático fornece a resultante centrípeta. No limite de aderência,
+\[
+\frac{mv^2}{R}=\mu_e mg
+\quad\Longrightarrow\quad
+v=\sqrt{\mu_e gR}=\Sexpr{v}\,\mathrm{m/s}.
+\]
+\end{solution}
+%% META-INFORMATION
+%% Fonte: UNITAU 2024, Inverno, Q49; variante adaptada.
+%% URL: https://provas.professorfilatte.com.br/unitau-2024-inverno-fisica-questao-49
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteUnitau2024Q49QuizCurvaAtrito}
+%% \exsection{Mecanica; Leis de Newton; Atrito; Forca centripeta}
