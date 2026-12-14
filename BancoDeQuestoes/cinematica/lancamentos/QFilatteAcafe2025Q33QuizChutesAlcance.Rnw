@@ -1,0 +1,33 @@
+<<echo=FALSE, results=hide>>=
+v <- sample(c(10,15,20,25,30),1)
+g <- 10
+R <- v^2/g
+values <- c(R,R/2,2*R,R/4,4*R)
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+stopifnot(length(unique(round(values,2)))==5L)
+alternativas <- paste0("$",fmt(values),"\\,\\mathrm{m}$")
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Durante um treinamento de futebol, uma jogadora chuta a bola a partir do solo, com velocidade inicial de módulo $\Sexpr{v}\,\mathrm{m/s}$ e ângulo de $45^\circ$ com a horizontal. A bola retorna ao mesmo nível de lançamento.
+
+Despreze a resistência do ar, adote $g=10\,\mathrm{m/s^2}$ e $\sin 90^\circ=1$. Qual é o alcance horizontal da bola?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+Para lançamento e chegada no mesmo nível,
+\[
+R=\frac{v_0^2\sin(2\theta)}{g}=\frac{\Sexpr{v}^2\cdot 1}{10}=\Sexpr{fmt(R)}\,\mathrm{m}.
+\]
+\end{solution}
+%% META-INFORMATION
+%% Fonte: ACAFE 2025, Inverno, Q33; variante adaptada.
+%% URL: https://provas.professorfilatte.com.br/acafe-2025-inverno-fisica-questao-33
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteAcafe2025Q33QuizChutesAlcance}
+%% \exsection{Mecanica; Cinematica; Lancamento obliquo; Alcance}
