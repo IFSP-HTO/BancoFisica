@@ -1,0 +1,49 @@
+<<echo=FALSE, results=hide>>=
+p <- sample(c(2,3,5,7),1)
+q <- sample(c(2,3),1)
+s <- p+q^2
+alternativas <- c(
+ paste0("$\\dfrac{\\sqrt{",p*s,"}}{",s,"}$"),
+ paste0("$\\dfrac{",q,"\\sqrt{",s,"}}{",s,"}$"),
+ paste0("$\\dfrac{\\sqrt{",s,"}}{",q,"}$"),
+ paste0("$\\sqrt{",s,"}$"),
+ paste0("$\\dfrac{\\sqrt{",p,"}}{",q,"}$"))
+stopifnot(length(unique(round(c(sqrt(p/s),q/sqrt(s),sqrt(s)/q,sqrt(s),sqrt(p)/q),10)))==5L)
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Um vetor $\vec F$ é decomposto em duas componentes cartesianas não nulas, de módulos $F_x$ e $F_y$, que satisfazem
+\[
+F_x=\frac{\sqrt{\Sexpr{p}}}{\Sexpr{q}}F_y.
+\]
+Qual é o cosseno do ângulo $\alpha$ entre $\vec F$ e sua componente horizontal?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+
+\begin{solution}
+As componentes são perpendiculares. Portanto,
+\[
+F=\sqrt{F_x^2+F_y^2}
+=\frac{\sqrt{\Sexpr{s}}}{\Sexpr{q}}F_y.
+\]
+O cosseno do ângulo entre o vetor e a componente horizontal é
+\[
+\cos\alpha=\frac{F_x}{F}
+=\frac{\sqrt{\Sexpr{p}}}{\sqrt{\Sexpr{s}}}
+=\frac{\sqrt{\Sexpr{p*s}}}{\Sexpr{s}}.
+\]
+\end{solution}
+
+%% META-INFORMATION
+%% Fonte: EEAR 2020 CFS 1 Q74; adaptacao de questao real; redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/eear-2020-cfs-1-fisica-questao-74
+%% SOURCE-VISUAL: none
+%% Preflight: caderno original inspecionado na curadoria anterior, sem visual no enunciado ou alternativas; transcricao reconferida.
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteEEAR2020Q74QuizCossenoComponentes}
+%% \exsection{Mecanica; Cinematica; Vetores; Componentes cartesianas; Trigonometria}
