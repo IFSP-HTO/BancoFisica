@@ -1,0 +1,30 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,3),trim=TRUE,scientific=FALSE),fixed=TRUE)
+a <- sample(c(3,4,5,6),1)
+t <- sample(c(3,4,5),1)
+v <- a*t
+values <- c(a,v,a/2,2*a,a+1)
+alternativas <- paste0("$",fmt(values),"\\,\\mathrm{m/s^2}$")
+stopifnot(length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Em uma descida de toboágua, uma pessoa parte do repouso e atinge rapidez de $\Sexpr{v}\,\mathrm{m/s}$ após $\Sexpr{t}\,\mathrm{s}$.
+
+Qual é sua aceleração escalar média durante a descida?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+A definição de aceleração média é $a_m=\Delta v/\Delta t$. Assim, $a_m=\Sexpr{v}/\Sexpr{t}=\Sexpr{a}\,\mathrm{m/s^2}$, independentemente de a aceleração instantânea ser constante.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: Santa Marcelina 2026 Q51; variante adaptada com redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/santa-marcelina-2026-fisica-questao-51
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteSantaMarcelina2026Q51QuizToboagua}
+%% \exsection{Mecanica; Cinematica; Aceleracao media}
