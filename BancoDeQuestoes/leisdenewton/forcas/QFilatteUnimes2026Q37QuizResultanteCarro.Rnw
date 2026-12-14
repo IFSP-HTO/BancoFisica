@@ -1,0 +1,32 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,3),trim=TRUE,scientific=FALSE),fixed=TRUE)
+m <- sample(c(800,900,1000,1200),1)
+v0 <- sample(c(10,15,20),1)
+v <- 2*v0
+d <- sample(c(300,450,600,900),1)
+F <- m*(v^2-v0^2)/(2*d)
+values <- c(F,2*F,F/2,4*F,F/3)
+alternativas <- paste0("$",fmt(values),"\\,\\mathrm{N}$")
+stopifnot(length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Um automóvel de massa $\Sexpr{m}\,\mathrm{kg}$ aumenta uniformemente sua rapidez de $\Sexpr{fmt(3.6*v0)}\,\mathrm{km/h}$ para $\Sexpr{fmt(3.6*v)}\,\mathrm{km/h}$ ao percorrer um trecho horizontal e retilíneo de $\Sexpr{d}\,\mathrm{m}$.
+
+Qual é o módulo da força resultante sobre o automóvel durante esse trecho?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+Em unidades SI, as velocidades são $\Sexpr{v0}$ e $\Sexpr{v}\,\mathrm{m/s}$. Por Torricelli, $a=(v^2-v_0^2)/(2d)$. Logo $F_R=ma=\Sexpr{fmt(F)}\,\mathrm{N}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: UNIMES 2026 Q37; variante adaptada com redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/unimes-2026-fisica-questao-37
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteUnimes2026Q37QuizResultanteCarro}
+%% \exsection{Mecanica; Leis de Newton; MUV}
