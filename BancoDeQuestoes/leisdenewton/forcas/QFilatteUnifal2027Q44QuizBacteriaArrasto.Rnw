@@ -1,0 +1,31 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
+b <- sample(c(2,3,4,5),1)
+v <- sample(c(2,4,6,8),1)
+c0 <- b*v
+expo <- -13
+alternativas <- paste0("$",c(c0,c0,c0,b,v),"\\times10^{",c(expo,expo+1,expo-1,-8,-5),"}\\,\\mathrm{N}$")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Uma bactéria nada em linha reta com velocidade constante de $\Sexpr{v}\times10^{-5}\,\mathrm{m/s}$. A resistência da água tem módulo $F_r=bv$, sendo $b=\Sexpr{b}\times10^{-8}\,\mathrm{N\,s/m}$. Peso e empuxo se equilibram.
+
+Qual é a intensidade da força de propulsão exercida pela bactéria?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+Como a velocidade vetorial é constante, a resultante é nula. A propulsão equilibra a resistência: $F_p=bv=\Sexpr{c0}\times10^{-13}\,\mathrm{N}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: UNIFAL 2027 Q44; variante adaptada com redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/unifal-2027-fisica-questao-44
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteUnifal2027Q44QuizBacteriaArrasto}
+%% \exsection{Mecanica; Primeira lei; Equilibrio}
