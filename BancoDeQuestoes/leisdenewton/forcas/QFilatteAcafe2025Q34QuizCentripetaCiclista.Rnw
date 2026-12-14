@@ -1,0 +1,33 @@
+<<echo=FALSE, results=hide>>=
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+num <- function(x,unit) paste0("$",fmt(x),"\\,\\mathrm{",unit,"}$")
+m <- sample(c(60,70,80,90),1)
+r <- sample(c(20,25,30,40),1)
+w <- sample(c(0.4,0.6,0.8),1)
+F <- m*w^2*r
+v <- w*r
+values <- c(F,m*w*r,m*w^2/r,m*v^2,2*F)
+alternativas <- num(values,"N")
+stopifnot(length(alternativas)==5L,length(unique(alternativas))==5L)
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Em uma pista circular de raio $\Sexpr{r}\,\mathrm{m}$, uma ciclista mantém velocidade angular de módulo $\Sexpr{fmt(w)}\,\mathrm{rad/s}$. A massa total da ciclista e da bicicleta é $\Sexpr{m}\,\mathrm{kg}$.
+
+Qual é a intensidade da resultante radial das forças sobre o conjunto?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+No MCU, $a_c=\omega^2r$. Pela segunda lei de Newton, $F_c=m\omega^2r=\Sexpr{fmt(F)}\,\mathrm{N}$. Essa é a resultante radial, não uma força adicional.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: ACAFE 2025 Verao Q34; variante adaptada com redacao e solucao proprias.
+%% URL: https://provas.professorfilatte.com.br/acafe-2025-verao-fisica-questao-34
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteAcafe2025Q34QuizCentripetaCiclista}
+%% \exsection{Mecanica; Dinamica circular; Segunda lei}
