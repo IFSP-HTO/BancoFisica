@@ -1,0 +1,33 @@
+<<echo=FALSE, results=hide>>=
+a1 <- sample(c(2,3,4,6,8),1)
+a2 <- 4*a1
+a <- a1*a2/(a1+a2)
+values <- c(a,a1,a2,a1+a2,(a1+a2)/2)
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+stopifnot(length(unique(round(values,2)))==5L)
+alternativas <- paste0("$",fmt(values),"\\,\\mathrm{m/s^2}$")
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Uma força horizontal constante aplicada separadamente a dois corpos A e B, sobre uma superfície sem atrito, produz acelerações de módulos $\Sexpr{a1}\,\mathrm{m/s^2}$ e $\Sexpr{a2}\,\mathrm{m/s^2}$, respectivamente.
+
+Os corpos são unidos e submetidos à mesma força. Qual é o módulo da aceleração do conjunto?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+Pela segunda lei de Newton, $m_A=F/a_A$ e $m_B=F/a_B$. Para o conjunto,
+\[
+a=\frac{F}{m_A+m_B}=\frac{a_Aa_B}{a_A+a_B}=\Sexpr{fmt(a)}\,\mathrm{m/s^2}.
+\]
+\end{solution}
+%% META-INFORMATION
+%% Fonte: Santa Casa 2027, Q62; variante adaptada.
+%% URL: https://provas.professorfilatte.com.br/santa-casa-2027-fisica-questao-62
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteSantaCasa2027Q62QuizMassasUnidas}
+%% \exsection{Mecanica; Leis de Newton; Segunda lei}

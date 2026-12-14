@@ -1,0 +1,56 @@
+<<echo=FALSE, results=hide>>=
+tab <- matrix(c(24,10,15,20,40,30,48,20,30,40),ncol=2,byrow=TRUE)
+i <- sample(seq_len(nrow(tab)),1)
+vx <- tab[i,1]; vy <- tab[i,2]
+g <- 10
+h <- sample(c(1,2,3),1)
+t <- vy/g
+d <- vx*t
+H <- h+vy^2/(2*g)
+v <- sqrt(vx^2+vy^2)
+values <- c(v,vx,vy,vx+vy,2*v)
+stopifnot(length(unique(values))==5L, H>h, d>0, v==round(v))
+alternativas <- paste0("$",values,"\\,\\mathrm{m/s}$")
+include_supplement("PUCRio2025G3Q17Canhao.png", dir="../../figuras")
+@
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\begin{question}
+Um lançador de bolinhas possui a extremidade do cano a $h=\Sexpr{h}\,\mathrm{m}$ do chão. A uma distância horizontal $d=\Sexpr{d}\,\mathrm{m}$ dessa extremidade encontra-se uma construção de altura $H=\Sexpr{H}\,\mathrm{m}$.
+
+\begin{center}
+\includegraphics[width=0.94\linewidth,keepaspectratio]{PUCRio2025G3Q17Canhao.png}
+\end{center}
+
+O ângulo de lançamento é ajustado de modo que a bolinha passe pela borda superior da construção exatamente no ponto mais alto de sua trajetória. Despreze a resistência do ar e adote $g=10\,\mathrm{m/s^2}$.
+
+Qual deve ser o módulo da velocidade inicial da bolinha?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+A bolinha deve subir uma altura $H-h=\Sexpr{H-h}\,\mathrm{m}$. No ápice, a componente vertical da velocidade é nula.
+\[
+v_{0y}=\sqrt{2g(H-h)}=\Sexpr{vy}\,\mathrm{m/s}.
+\]
+O tempo de subida é $t=v_{0y}/g=\Sexpr{t}\,\mathrm{s}$. Como a velocidade horizontal é constante,
+\[
+v_{0x}=\frac{d}{t}=\Sexpr{vx}\,\mathrm{m/s}.
+\]
+Portanto,
+\[
+v_0=\sqrt{v_{0x}^2+v_{0y}^2}=\Sexpr{v}\,\mathrm{m/s}.
+\]
+\end{solution}
+%% META-INFORMATION
+%% Fonte: PUC-Rio 2025, Grupo 3, Q17; variante adaptada.
+%% URL: https://provas.professorfilatte.com.br/puc-rio-2025-grupo-3-fisica-questao-17
+%% SOURCE-VISUAL: adapted-approved
+%% Figura parametrizada fornecida pelo responsavel em 13/12/2026, convertida de WebP para PNG sem redimensionamento; verificar permissao de redistribuicao.
+%% Alteracao editorial: condicao de chegada no apice explicitada; nao se afirma minimo global da velocidade.
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilattePUCRio2025Q17QuizCanhaoApice}
+%% \exsection{Mecanica; Cinematica; Lancamento obliquo; Apice}

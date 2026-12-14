@@ -1,0 +1,41 @@
+<<echo=FALSE, results=hide>>=
+va <- sample(c(60,80,100),1)
+vb <- sample(c(60,80,100),1)
+vb2 <- vb-20
+t1 <- 1
+t2 <- sample(c(0.5,0.75,1),1)
+D <- va+vb+(va+vb2)*t2
+T <- 1+t2
+x <- va*T
+values <- c(x,va*t2,D-x,x+va,x+3*va)
+# Se as distancias a partir das duas cidades coincidirem, substituir distrator.
+if(length(unique(values))<5L) values[3] <- x+2*va
+fmt <- function(x) sub(".", "{,}", format(round(x,2),trim=TRUE,scientific=FALSE),fixed=TRUE)
+stopifnot(length(unique(round(values,2)))==5L)
+alternativas <- paste0("$",fmt(values),"\\,\\mathrm{km}$")
+@
+\usepackage[utf8]{inputenc}
+\begin{question}
+Dois automóveis saem simultaneamente de cidades separadas por $\Sexpr{fmt(D)}\,\mathrm{km}$ por uma estrada retilínea, movendo-se um em direção ao outro. O carro A mantém velocidade de $\Sexpr{va}\,\mathrm{km/h}$. O carro B inicialmente viaja a $\Sexpr{vb}\,\mathrm{km/h}$, mas, após uma hora, reduz sua velocidade para $\Sexpr{vb2}\,\mathrm{km/h}$ e a mantém até o encontro.
+
+A que distância da cidade de partida de A ocorre o encontro?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+Na primeira hora, os dois percorrem juntos $\Sexpr{va+vb}\,\mathrm{km}$. A distância restante é $\Sexpr{fmt(D-va-vb)}\,\mathrm{km}$. Depois, a taxa de aproximação é $\Sexpr{va+vb2}\,\mathrm{km/h}$.
+\[
+t_2=\frac{\Sexpr{fmt(D-va-vb)}}{\Sexpr{va+vb2}}=\Sexpr{fmt(t2)}\,\mathrm{h}.
+\]
+A percorre $x=v_A(1+t_2)=\Sexpr{fmt(x)}\,\mathrm{km}$.
+\end{solution}
+%% META-INFORMATION
+%% Fonte: UNITAU 2026, Vestibular de Verao, Q43; variante adaptada.
+%% URL: https://provas.professorfilatte.com.br/unitau-2026-verao-fisica-questao-43
+%% SOURCE-VISUAL: none
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteUnitau2026Q43QuizEncontroDuasEtapas}
+%% \exsection{Mecanica; Cinematica; MU; Encontro}

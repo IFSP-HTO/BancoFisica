@@ -1,0 +1,64 @@
+<<echo=FALSE, results=hide>>=
+kt <- sample(c(1,2), 1)
+kv <- sample(c(1,2,3), 1)
+tt <- kt * c(0,3,5,6,10)
+vv <- kv * c(20,-10,-10,0,10)
+k <- kt*kv
+s0 <- k*sample(c(30,40,50,60),1)
+ds <- sum(diff(tt)*(head(vv,-1)+tail(vv,-1))/2)
+dist <- 70*k
+stopifnot(ds == 10*k)
+values <- c(s0+ds, ds, s0-ds, s0+dist, s0)
+stopifnot(length(unique(values)) == 5L)
+alternativas <- paste0("$", values, "\\,\\mathrm{m}$")
+solutions <- c(TRUE,FALSE,FALSE,FALSE,FALSE)
+@
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\begin{question}
+Um móvel percorre uma trajetória retilínea. O gráfico abaixo registra sua velocidade em função do tempo. No instante inicial, a posição do móvel é $\Sexpr{s0}\,\mathrm{m}$.
+
+\begin{center}
+<<unimes2026q36, fig=TRUE, width=5.8, height=3.5, echo=FALSE, eps=FALSE, results=hide>>=
+op <- par(mar=c(3.7,4,0.6,0.8), mgp=c(2.2,0.6,0))
+plot(tt,vv,type="n",xlim=c(0,10*kt),ylim=c(-15*kv,25*kv),
+     xaxs="i",yaxs="i",axes=FALSE,xlab="t (s)",ylab="v (m/s)")
+abline(v=seq(0,10*kt,by=kt),h=seq(-15*kv,25*kv,by=5*kv),
+       col="grey85",lwd=0.8)
+axis(1,at=seq(0,10*kt,by=kt),cex.axis=0.85)
+axis(2,at=seq(-10*kv,20*kv,by=5*kv),las=1,cex.axis=0.85)
+abline(h=0,lwd=1.2)
+box()
+lines(tt,vv,lwd=2.6)
+par(op)
+@
+\end{center}
+
+Qual é a posição do móvel no instante $t=\Sexpr{max(tt)}\,\mathrm{s}$?
+
+<<echo=FALSE, results=tex>>=
+answerlist(alternativas)
+@
+\end{question}
+\begin{solution}
+O deslocamento é a soma algébrica das áreas entre a curva e o eixo do tempo. As regiões acima do eixo contribuem positivamente e as regiões abaixo, negativamente.
+\[
+\Delta s=\Sexpr{20*k}-\Sexpr{5*k}-\Sexpr{20*k}-\Sexpr{5*k}+\Sexpr{20*k}
+=\Sexpr{ds}\,\mathrm{m}.
+\]
+A posição final é
+\[
+s=s_0+\Delta s=\Sexpr{s0}+\Sexpr{ds}
+=\Sexpr{s0+ds}\,\mathrm{m}.
+\]
+\end{solution}
+
+%% META-INFORMATION
+%% Fonte: UNIMES 2026, Medicina, Prova II, versao 1, Q36; variante adaptada.
+%% URL: https://provas.professorfilatte.com.br/unimes-2026-fisica-questao-36
+%% SOURCE-VISUAL: adapted-approved
+%% Grafico v x t gerado em R com escalas parametrizadas, conforme autorizacao do responsavel em 13/12/2026.
+%% \extype{schoice}
+%% \exsolution{10000}
+%% \exname{QFilatteUnimes2026Q36QuizAreaSinal}
+%% \exsection{Mecanica; Cinematica; Graficos; Deslocamento}
