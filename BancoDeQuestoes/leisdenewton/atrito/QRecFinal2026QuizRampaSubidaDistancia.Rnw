@@ -5,6 +5,7 @@ a <- 10*(0.6+mu*0.8)
 v <- sample(c(8,10,12,16),1)
 d <- v^2/(2*a)
 values <- c(d,2*d,d/2,v^2/12,v^2/(20*(0.6-mu*0.8)))
+if(length(unique(round(values,3)))<5) values[2] <- 3*d
 
 alternativas <- paste0("$",fmt(values),"\\,\\mathrm{m}$")
 stopifnot(length(unique(alternativas))==5L)
